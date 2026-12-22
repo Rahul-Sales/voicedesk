@@ -1,0 +1,84 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>VoiceDesk | Local voice studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f3f2;color:#192f33;font:15px/1.5 "Segoe UI",Arial,sans-serif}header,main{width:min(1030px,95%);margin:auto}header,.row,nav{display:flex;align-items:center;gap:12px}header{padding:22px 0}header strong{font-size:22px;letter-spacing:-1px}header small{margin-left:auto;color:#006b5b}main{display:grid;grid-template-columns:1.15fr 1fr;gap:18px}section,aside{min-width:0;background:white;border:1px solid #dee4e1;padding:24px;border-radius:20px;align-self:start}aside{background:#102e33;color:#fff}aside p{color:#bbced0}h1{font-size:26px;letter-spacing:-.8px;margin:0}h2{font-size:19px;margin:12px 0}p{color:#5b6d72;font-size:14px;margin:6px 0 16px}button,a,select,textarea,.pick{font:inherit;color:inherit;border:1px solid #cfdbd8;padding:10px 14px;border-radius:10px;text-decoration:none;cursor:pointer;background:white}button,a,.pick{font-weight:600}button:hover,.pick:hover{background:#e6f6f0}fieldset{padding:0;border:0;margin:0;min-width:0}fieldset:disabled,button:disabled{opacity:.5;cursor:wait}.main,a{background:#087565;color:#fff;border:0}.main{width:100%;margin-top:14px;padding:14px}.main:hover{background:#096253}nav{margin:18px 0 8px;background:#eef2f1;border-radius:12px;gap:4px;padding:4px}nav button{flex:1;background:none;border:0;font-size:14px}nav .chosen{background:white;color:#006455;box-shadow:0 1px 5px #102e331c}label,.row{font-size:14px}.row{justify-content:space-between;flex-wrap:wrap}textarea{width:100%;cursor:text;resize:vertical;min-height:130px;font-size:15px;margin:10px 0}input[type=range],audio{width:100%;accent-color:#087565;margin:8px 0 14px}#drop{padding:18px 10px;border:1px dashed #79a79e;background:#f5fbf8;text-align:center;border-radius:13px;overflow-wrap:anywhere}#drop p{margin:12px 0 0;font-size:13px}.pick{display:inline-block}#msg{background:#193e44;border-radius:10px;padding:14px;color:#c6f5df;overflow-wrap:anywhere;font-size:14px;margin-top:10px}.eyebrow{font-size:11px;letter-spacing:1.6px;font-weight:700;color:#77e6c9}aside a{background:#90eace;color:#103e38;display:inline-block;margin:4px 2px;font-size:14px}#trans{font-size:13px;padding:7px 9px}hr{margin:20px 0;border:0;border-top:1px solid #416064}#mark{height:36px;width:36px;background:#087565;display:flex;gap:3px;align-items:center;justify-content:center;border-radius:11px}i{width:3px;height:11px;background:white;border-radius:4px}i:nth-child(2){height:20px}i:nth-child(3){height:16px}canvas{width:100%;height:60px}#detail{color:#bbced0;margin:12px 0}small{font-size:13px}[hidden]{display:none!important}@media(max-width:780px){main{grid-template-columns:1fr}section,aside{padding:18px}}
+footer{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin:22px auto 0;width:min(1030px,95%);padding:16px 0 22px;border-top:1px solid #d3dfdc;color:#526663;font-size:13px}
+footer strong{color:#102e33}footer .rm{background:#d3eee6;color:#066555;border-radius:50%;display:grid;place-items:center;width:29px;height:29px;font-size:11px;font-weight:700}
+footer a{background:none;color:#056556;border:0;border-radius:0;border-left:1px solid #b8cfca;padding:0 0 0 12px;margin-left:3px;font-size:13px}footer a:hover,footer a:focus{text-decoration:underline}
+@media(max-width:440px){footer{gap:5px 9px}footer a{width:100%;padding:0;border:none;margin:0;text-align:center}}
+</style>
+<header><span id="mark"><i></i><i></i><i></i><i></i></span><strong>VoiceDesk</strong><small>●　Local processing</small></header>
+<main><section><fieldset id="form"><h1>Refine your narration</h1><p>Open a clean, single-speaker recording or start from a script.</p>
+<div id="drop"><label class="pick">Open audio or video<input id="file" type="file" accept="audio/*,video/*,.m4a,.mkv" hidden></label><p id="name">Drop a file here • Up to 10 minutes</p></div>
+<nav><button id="p" class="chosen">Polish original</button><button id="r">Revoice in English</button></nav>
+<div id="polish"><p>Keep the speaker and timing. Gently shape pitch, warmth and volume. Start low if the voice already sounds expressive.</p>
+<div class="row"><label for="depth">Pitch &amp; emphasis</label><output id="amount">40%</output></div><input type="range" min="0" max="100" value="40" id="depth">
+<div class="row"><small>EQ only</small><small>Expressive</small></div>
+<p id="vid" hidden>We'll also try to copy your video into an MP4 with the polished track.</p>
+<button id="enhance" class="main">Polish voice</button></div>
+<div id="revoice" hidden><p>Use a different synthetic speaker. The new recording may be shorter or longer. Paste the original script for the most accurate wording.</p>
+<div class="row"><strong>Script</strong><button id="trans">Transcribe recording</button></div>
+<textarea id="script" maxlength="6500" placeholder="Paste your script here. Add a line break where you want a pause."></textarea>
+<div class="row"><label for="voice">Speaker</label><select id="voice"><option value="af_heart">Heart · US female</option><option value="am_michael">Michael · US male</option><option value="af_bella">Bella · US female</option><option value="am_fenrir">Fenrir · US male</option><option value="bf_emma">Emma · UK female</option><option value="bm_george">George · UK male</option></select></div><br>
+<div class="row"><label for="pace">Speed</label><output id="speed">1.00×</output></div><input type="range" min="80" max="120" value="100" id="pace">
+<div class="row"><label for="gap">Sentence pause</label><output id="pause">0.28 s</output></div><input type="range" min="10" max="80" value="28" id="gap">
+<button class="main" id="speak">Record new voice</button></div></fieldset></section>
+<aside><div class="eyebrow">LISTEN &amp; COMPARE</div>
+<h2>Original <small id="dur"></small></h2><canvas id="a" width="820" height="120"></canvas><audio id="before" controls></audio>
+<hr><h2>Result <small id="dur2"></small></h2><canvas id="b" width="820" height="120"></canvas><audio id="after" controls></audio>
+<div id="msg" role="status">Choose a recording to polish, or select Revoice to paste text.</div>
+<div id="downloads" hidden><p id="detail"></p><a href="voice.wav" download>Save WAV</a> <a href="voice.mp3" download>Save MP3</a> <a href="voice.mp4" id="movie" download hidden>Save MP4</a></div><hr>
+<p>First use of Revoice and Transcribe downloads their models. Your recordings stay on this computer. Save the result before starting another edit.</p></aside></main>
+<footer><span class="rm" aria-hidden="true">RM</span><span>Created by <strong>Rahul Mani</strong></span><a href="mailto:rahul.mani@zenesys.com">rahul.mani@zenesys.com</a></footer>
+<script>
+const $=id=>document.getElementById(id),say=t=>$('msg').textContent=t
+let ready=false,video=false,busy=false
+function lock(b){busy=b;$('form').disabled=b}
+async function send(path,data){
+ let response=await fetch(path,{method:'POST',headers:{'X-VoiceDesk':'1'},body:data instanceof File?data:JSON.stringify(data)})
+ let s=await response.json();if(s.error)throw Error(s.error);return s
+}
+function graph(id,data){
+ let c=$(id).getContext('2d');c.clearRect(0,0,820,120);c.fillStyle=data?(id==='a'?'#a3c3c8':'#62edc1'):'#33595e'
+ for(let i=0;i<164;i++){let h=4;if(data){let start=Math.floor(i*data.length/164),end=Math.floor((i+1)*data.length/164),sum=0
+ for(let j=start;j<end;j+=6)sum+=data[j]**2
+ h=Math.max(4,Math.min(118,Math.sqrt(6*sum/(end-start))*380))}c.fillRect(i*5,60-h/2,3,h)}
+}
+graph('a');graph('b')
+async function listen(path,id,canvas){
+ let r=await fetch(path+'?v='+Date.now());if(!r.ok)throw Error('Audio unavailable. Try again.')
+ let blob=await r.blob(),a=$(id);URL.revokeObjectURL(a.src);a.src=URL.createObjectURL(blob)
+ try{let ctx=new AudioContext({sampleRate:24000});let samples=await ctx.decodeAudioData(await blob.arrayBuffer());graph(canvas,samples.getChannelData(0));await ctx.close()}catch{}
+}
+$('before').onplay=()=>$('after').pause();$('after').onplay=()=>$('before').pause()
+function reset(){for(let id of ['after','before'])$(id).pause();$('downloads').hidden=true;$('after').removeAttribute('src');$('after').load();$('dur2').textContent='';graph('b')}
+async function load(f){
+ if(!f||busy)return
+ if($('script').value&& !confirm('Open a new recording and clear this script?'))return
+ ready=false;lock(true);reset();$('script').value='';$('name').textContent=f.name;say('Reading audio locally…')
+ try{let info=await send('source',f);await listen('original.wav','before','a');$('dur').textContent=info.seconds.toFixed(2)+' s';ready=true
+ video=f.type.startsWith('video/')||/\.(mov|mp4|mkv|avi|webm)$/i.test(f.name);$('vid').hidden=!video
+ say('Recording loaded. Choose Polish or Revoice.')}catch(e){say(e.message)}finally{lock(false)}
+}
+$('file').onchange=e=>{load(e.target.files[0]);e.target.value=''}
+window.ondragover=e=>e.preventDefault();window.ondrop=e=>{e.preventDefault();load(e.dataTransfer.files[0])}
+function mode(r){$('r').classList.toggle('chosen',r);$('p').classList.toggle('chosen',!r);$('revoice').hidden=!r;$('polish').hidden=r}
+$('r').onclick=()=>mode(true);$('p').onclick=()=>mode(false)
+$('pace').oninput=()=>$('speed').textContent=($('pace').value/100).toFixed(2)+'×'
+$('depth').oninput=()=>$('amount').textContent=$('depth').value+'%'
+$('gap').oninput=()=>$('pause').textContent=($('gap').value/100).toFixed(2)+' s'
+async function job(action){
+ if(!ready&&action!=='revoice')return say('Open an audio or video file first.')
+ if(action==='transcribe'&&$('script').value&&!confirm('Replace the script with a new transcript?'))return
+ if(action==='revoice'&&!$('script').value.trim())return say('Paste text or transcribe a recording first.')
+ lock(true);if(action!=='transcribe')reset();say('Starting…')
+ try{await send(action,{depth:+$('depth').value,video,voice:$('voice').value,pace:$('pace').value/100,gap:$('gap').value/100,text:$('script').value})
+ while(true){await new Promise(f=>setTimeout(f,450));let state=await(await fetch('status')).json()
+ if(state.error)throw Error(state.error);say(state.status);if(state.busy)continue
+ let s=state.result
+ if(action==='transcribe'){$('script').value=s.text;say('Check the words, spellings and punctuation before recording.')}
+ else{await listen('voice.wav','after','b');$('dur2').textContent=s.seconds.toFixed(2)+' s';$('downloads').hidden=false;$('movie').hidden=!s.video;$('detail').textContent=s.notice;say(action==='polish'?'Polish ready. Compare the two tracks.':'New voice ready. Listen before saving.')}
+ break}
+ }catch(e){say(e.message)}finally{lock(false)}
+}
+$('enhance').onclick=()=>job('polish');$('speak').onclick=()=>job('revoice');$('trans').onclick=()=>job('transcribe')
+</script></html>

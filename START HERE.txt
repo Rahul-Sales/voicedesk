@@ -1,0 +1,72 @@
+VoiceDesk | Offline narration companion for ClipDesk
+Windows 10 or 11, 64-bit Intel/AMD. Edge or Chrome. No paid API or account.
+
+INSTALL ONCE
+1. Extract the entire ZIP to a writable folder, such as Documents. Keep
+   VoiceDesk separate from ClipDesk 3. Double-click Start VoiceDesk.cmd.
+2. Accept Python 3.12 x64 installation via WinGet if you need it. If WinGet
+   is unavailable, install Python 3.12 x64 with the Python launcher from
+   https://www.python.org/downloads/release/python-31210/ and relaunch.
+3. Keep the terminal open. The first launch installs free packages from
+   PyPI into the .venv folder. Setup can take several minutes. The app opens
+   in your browser. If necessary copy the printed 127.0.0.1 URL.
+4. While online, open Practice.mp4, select Revoice in English and click
+   Transcribe recording once to fetch Whisper base.en (about 150 MB).
+   If ClipDesk 3 already cached this model the download may be skipped.
+   Click Record new voice once to fetch Kokoro (about 120 MB).
+   Do both before disconnecting from the internet. Polish alone needs
+   no additional model downloads once the Python packages are installed.
+
+CHOOSE HOW TO WORK
+For presentation videos where the timing matters, use Polish original.
+Start at 30-40%. This uses pitch tracking and overlap-add resynthesis,
+gentle pitch movement, dynamics, EQ and compression. 0% only applies tone
+and volume adjustments. Use a clean isolated voice. If you hear warbling,
+lower the slider. Stronger changes aren't always better. This process
+cannot restore missing emotion, fix pronunciation or replace a speaker.
+For MP4 input the app also attempts to copy the first video stream into
+a new MP4 with the polished voice. Other audio, subtitles and alternate
+tracks aren't copied. If video isn't compatible, use the WAV instead.
+Open the resulting MP4 in ClipDesk 3 to caption it.
+
+For a new English narration, choose Revoice in English. Paste the script
+directly for best accuracy, or open a file, transcribe and correct the text.
+Check technical words, numbers and sentence breaks. Try Heart or Michael
+at 1.00x, with a 0.28 s pause. Add a new line to separate thoughts.
+Choose Record new voice. This creates a different synthetic voice from
+text and doesn't clone the original speaker. It can change timing.
+It exports WAV or MP3. Use the WAV in a video editor for voice-over.
+Revoice cannot lip-sync a talking-head recording. The included examples
+use synthetic narration. Practice.mp4 is the source, Polish.mp3 uses 55%,
+and Revoice.mp3 uses Heart with corrected punctuation.
+
+LISTEN AND SAVE
+Play Original and Result in turn. Save finished files before starting
+another edit. WAV is 24 kHz mono PCM. MP3 is 128 kbps. Audio input
+is downmixed to mono. Source limit is 10 minutes and 2 GB. New narration
+accepts up to 6,500 characters. This app is designed for a single voice,
+not for separating speech from music or other speakers.
+Use one browser tab per session. Stop with Ctrl+C in the terminal.
+Input and output stay in a temporary directory on your computer.
+A forced exit can leave temporary copies. Originals are never overwritten.
+
+TROUBLESHOOTING
+If you see a missing module, rerun the launcher while online. A missing
+DLL may require Microsoft's Visual C++ x64 runtime. See
+https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist
+For a blocked download, use a connection that allows PyPI, Hugging Face
+and GitHub Releases. The models folder is stored beside the app. Keep it
+for offline use. Whisper uses the shared Hugging Face model cache.
+To uninstall, close VoiceDesk and remove its folder. Python and shared
+model cache are separate. Keep any saved recordings you want to use.
+
+RESOURCES
+Python, NumPy, imageio-ffmpeg, Praat via praat-parselmouth, faster-whisper
+and kokoro-onnx run on your CPU. Packages and weights are separate downloads
+with their own licenses. You should have permission to edit your source.
+https://github.com/YannickJadoul/Parselmouth
+https://github.com/SYSTRAN/faster-whisper
+https://huggingface.co/Systran/faster-whisper-base.en
+https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0
+https://huggingface.co/hexgrad/Kokoro-82M
+https://github.com/imageio/imageio-ffmpeg
